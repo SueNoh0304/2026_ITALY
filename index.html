@@ -168,7 +168,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;margi
 </head>
 <body>
 <div id="app"></div>
-<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true}}</script>
+<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true}}</script>
 <script id="app-code">
 (function(){
 var TRIP_START = new Date(2027,0,18);
@@ -203,7 +203,7 @@ var DAYS = [
   train:{op:'TRENITALIA 지역열차',from:'Como S. Giovanni',to:'Milano Centrale',dep:'08:30',arr:'09:35',dur:'약 1h',note:'당일 구매 가능'},
   items:[
    {t:'10:00',k:'이동',n:'숙소에 짐 맡기기: Via Alessandro Tadino 47',d:'센트랄레역에서 걸어서 10~15분 · 아침 짐 보관 가능 확인됨'},
-   {t:'10:45',k:'유적',n:'두오모 + 루프탑 테라스',d:'테라스 포함 티켓 사전 구매',bk:true},
+   {t:'11:00',k:'유적',n:'두오모 + 루프탑 테라스',d:'예약 완료 · 11:00 입장 · 2인 · GetYourGuide 앱의 티켓 지참',key:true},
    {t:'12:30',k:'유적',n:'갤러리아 비토리오 에마누엘레 2세',d:'점심: Luini 판체로티'},
    {t:'13:45',k:'미술관',n:'스포르체스코 성',d:'미켈란젤로 〈론다니니의 피에타〉'},
    {t:'15:30',k:'미술관',n:'최후의 만찬',d:'15:00까지 매표소 도착(30분 전 필수) · 여권 지참',key:true,bk:true},
@@ -315,7 +315,7 @@ var DAYS = [
 var BOOK = [
  {g:'박물관 · 유적',items:[
   {id:'b-cen',n:'최후의 만찬',m:'1/20(수) 15:30 · 2인 실명',o:'1월분 오픈 즉시 (공식 사이트 공지 확인)',u:'https://cenacolovinciano.vivaticket.it/'},
-  {id:'b-duomomi',n:'밀라노 두오모 + 테라스',m:'1/20(수) 10:45',o:'1~2주 전',u:'https://www.duomomilano.it/en/'},
+  {id:'b-duomomi',n:'밀라노 두오모 + 테라스',m:'1/20(수) 11:00 · 성인 2인',o:'예약 완료 (GetYourGuide) · 앱에서 티켓 확인 · 당일 유효',u:'https://www.duomomilano.it/en/'},
   {id:'b-brera',n:'브레라 미술관',m:'1/20(수) 16:45',o:'1~2주 전',u:'https://pinacotecabrera.org/en/'},
   {id:'b-sanmarco',n:'산마르코 대성당',m:'1/21(목) 12:45',o:'1~2주 전',u:'https://www.basilicasanmarco.it/'},
   {id:'b-ducale',n:'두칼레 궁전',m:'1/21(목) 13:45',o:'1~2주 전',u:'https://palazzoducale.visitmuve.it/en/'},
@@ -410,6 +410,8 @@ var CODE_SRC = document.getElementById('app-code').outerHTML;
 /* local overlay only when the page cannot save itself */
 function applyLocalOverlay(){
   try{ var loc = JSON.parse(lsGet('ldm-checked')||'null'); if(loc) state.checked = loc; }catch(e){}
+  /* 예약 완료로 새로 반영된 항목은 기기에 저장된 체크 기록에도 한 번만 더해 줌 */
+  if(!lsGet('ldm-m-duomomi')){ state.checked['b-duomomi'] = true; lsSet('ldm-checked', JSON.stringify(state.checked)); lsSet('ldm-m-duomomi','1'); }
 }
 
 function buildDoc(){

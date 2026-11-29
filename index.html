@@ -168,7 +168,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;margi
 </head>
 <body>
 <div id="app"></div>
-<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true}}</script>
+<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true,"b-vatican":true}}</script>
 <script id="app-code">
 (function(){
 var TRIP_START = new Date(2027,0,18);
@@ -274,7 +274,7 @@ var DAYS = [
  {id:'d25',md:'1/25',dd:'25',w:'월',city:'로마',title:'바티칸과 판테온',sub:'미술관 3 · 명소 3',
   items:[
    {t:'07:20',k:'이동',n:'테르미니역 → 지하철 A선 → Ottaviano역',d:'숙소에서 역까지 3분 · A선 환승 없이 약 15분 · 역에서 박물관까지 도보 7분'},
-   {t:'08:00',k:'미술관',n:'바티칸 박물관 + 시스티나 성당',d:'첫 타임, 약 3시간 30분',key:true,bk:true},
+   {t:'08:00',k:'미술관',n:'바티칸 박물관 + 시스티나 성당',d:'티켓 발권 완료 · Viale Vaticano 정문 오른쪽 예약자 줄(Corridoio 1)에서 여권+티켓 확인 → 보안검색 → 1층 개찰구 · 07:40 도착 · 약 3시간 30분',key:true},
    {t:'11:45',k:'식사',n:'Pizzarium',d:'박물관 출구에서 도보 5분 · 조각 피자'},
    {t:'12:45',k:'유적',n:'성 베드로 대성당',d:'보안 검색 줄 20~40분 · 쿠폴라는 선택'},
    {t:'14:45',k:'유적',n:'판테온 내부',d:'택시 15분 · 입장료 €5'},
@@ -325,7 +325,7 @@ var BOOK = [
   {id:'b-uffizi',n:'우피치 (5일 통합권 €40)',m:'1/23(토) 14:00 · 피티 궁전·보볼리 포함',o:'지금 예약 · 오후 할인권 가격도 비교',u:'https://www.uffizi.it/en'},
   {id:'b-brunel',n:'브루넬레스키 패스 (쿠폴라)',m:'시작일 1/23 · 쿠폴라 1/24(일) 12:45',o:'10월 하순 (약 3개월 전) 오픈',u:'https://duomo.firenze.it/en/'},
   {id:'b-pitti',n:'피티 궁전 · 보볼리 정원',m:'1/24(일) 08:45',o:'우피치 5일 통합권에 포함',u:'https://www.uffizi.it/en/pitti-palace'},
-  {id:'b-vatican',n:'바티칸 박물관',m:'1/25(월) 08:00',o:'60일 전 = 11/26',u:'https://www.museivaticani.va/'},
+  {id:'b-vatican',n:'바티칸 박물관',m:'1/25(월) 08:00 · 2인 €54 · 티켓 발권 완료',o:'Viale Vaticano 입구 · 예약자 줄(오른쪽) Corridoio 1 · 여권과 함께 티켓 제시',u:'https://www.museivaticani.va/'},
   {id:'b-colos',n:'콜로세움 · 포로 로마노 · 팔라티노',m:'1/26(화) 09:15',o:'30일 전 = 12/27',u:'https://ticketing.colosseo.it/en/'},
   {id:'b-borghese',n:'보르게세 미술관',m:'1/26(화) 15:00',o:'판매 오픈 즉시',u:'https://galleriaborghese.beniculturali.it/en/'},
   {id:'b-angelo',n:'산탄젤로 성',m:'1/27(수) 11:30',o:'1~2주 전 · 국립박물관 공식 판매처(Musei Italiani 앱)에서 구매'}
@@ -368,7 +368,7 @@ var ORDER = [
  {w:'지금',t:'우피치 + 피티 궁전 5일 통합권',why:'우피치 공식 사이트 · 시작일 1/23 · 우피치 14:00 입장 지정',ids:['b-uffizi','b-pitti']},
  {w:'지금 (급하지 않음)',t:'밀라노·베네치아 박물관',why:'1월 비수기라 여유 있음 · 열려 있으면 미리',ids:['b-duomomi','b-brera','b-ducale','b-accve','b-peggy']},
  {w:'10월 중',t:'숙소 5곳 확정',why:'무료 취소 요금으로 먼저 잡아 두기',ids:['h-como','h-mil','h-ven','h-fir','h-rom']},
- {w:'11/26',t:'바티칸 박물관',why:'관람일 60일 전 자정(로마 시간)에 오픈',ids:['b-vatican']},
+ {w:'11/26',t:'바티칸 박물관',why:'예약 완료 · 1/25(월) 08:00 · 2인',ids:['b-vatican']},
  {w:'10월 하순',t:'브루넬레스키 패스 (쿠폴라)',why:'약 3개월 전부터 판매 · 1/24 12:45 슬롯',ids:['b-brunel']},
  {w:'12월',t:'보르게세 미술관',why:'판매 시점이 자주 바뀜 · 12월 초부터 1/26 날짜 확인',ids:['b-borghese']},
  {w:'12/27',t:'콜로세움',why:'관람일 30일 전 오픈',ids:['b-colos']},
@@ -411,7 +411,9 @@ var CODE_SRC = document.getElementById('app-code').outerHTML;
 function applyLocalOverlay(){
   try{ var loc = JSON.parse(lsGet('ldm-checked')||'null'); if(loc) state.checked = loc; }catch(e){}
   /* 예약 완료로 새로 반영된 항목은 기기에 저장된 체크 기록에도 한 번만 더해 줌 */
-  if(!lsGet('ldm-m-duomomi')){ state.checked['b-duomomi'] = true; lsSet('ldm-checked', JSON.stringify(state.checked)); lsSet('ldm-m-duomomi','1'); }
+  ['duomomi','vatican'].forEach(function(k){
+    if(!lsGet('ldm-m-'+k)){ state.checked['b-'+k] = true; lsSet('ldm-checked', JSON.stringify(state.checked)); lsSet('ldm-m-'+k,'1'); }
+  });
 }
 
 function buildDoc(){

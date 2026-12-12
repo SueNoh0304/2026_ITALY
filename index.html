@@ -411,11 +411,22 @@ var CODE_SRC = document.getElementById('app-code').outerHTML;
 
 /* local overlay only when the page cannot save itself */
 function applyLocalOverlay(){
-  try{ var loc = JSON.parse(lsGet('ldm-checked')||'null'); if(loc) state.checked = loc; }catch(e){}
-  /* 예약 완료로 새로 반영된 항목은 기기에 저장된 체크 기록에도 한 번만 더해 줌 */
-  ['duomomi','vatican'].forEach(function(k){
-    if(!lsGet('ldm-m-'+k)){ state.checked['b-'+k] = true; lsSet('ldm-checked', JSON.stringify(state.checked)); lsSet('ldm-m-'+k,'1'); }
-  });
+  try{
+    var pub = JSON.parse(JSON.stringify(state.checked||{})), k;
+    var loc = JSON.parse(lsGet('ldm-checked')||'null');
+    var base = JSON.parse(lsGet('ldm-base')||'null');
+    if(loc){
+      if(base){
+        for(k in pub){ if(pub[k] && !base[k]) loc[k] = true; }
+        for(k in base){ if(base[k] && !pub[k]) delete loc[k]; }
+      } else {
+        for(k in pub){ if(pub[k]) loc[k] = true; }
+      }
+      state.checked = loc;
+      lsSet('ldm-checked', JSON.stringify(loc));
+    }
+    lsSet('ldm-base', JSON.stringify(pub));
+  }catch(e){}
 }
 
 function buildDoc(){

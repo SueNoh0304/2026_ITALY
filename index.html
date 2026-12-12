@@ -168,7 +168,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;margi
 </head>
 <body>
 <div id="app"></div>
-<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true,"b-vatican":true,"r-roscioli":true}}</script>
+<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true,"b-vatican":true,"r-roscioli":true,"b-sanmarco":true}}</script>
 <script id="app-code">
 (function(){
 var TRIP_START = new Date(2027,0,18);
@@ -221,9 +221,9 @@ var DAYS = [
    {t:'10:30',k:'식사',n:'브런치: Trattoria Bar Pontini',d:'굴리에 다리 바로 옆 · 치케티·파니노·커피 · 영업시간 미리 확인'},
    {t:'',k:'식사',n:'대안: Pasticceria Dal Mas / Frito Inn',d:'Dal Mas는 역 앞 빵집(아침 7시~) · Frito Inn은 해산물 튀김 콘'},
    {t:'11:30',k:'이동',n:'숙소에 짐 맡기기',d:'짐 보관은 11:30부터'},
-   {t:'11:45',k:'산책',n:'스트라다 노바 따라 리알토까지 걷기',d:'약 30분 · 카도로 앞 지나감'},
-   {t:'12:15',k:'유적',n:'리알토 다리',d:'수산시장은 정오 무렵 파장'},
-   {t:'12:45',k:'미술관',n:'산마르코 대성당 (전체 관람권)',d:'대성당 + 황금 제단 팔라 도로 + 박물관 + 테라스(로지아 데이 카발리) · 약 1시간 15분 · 테라스에서 산마르코 광장 전망 · 어깨·무릎 가리는 옷, 큰 가방 불가',bk:true},
+   {t:'11:35',k:'산책',n:'스트라다 노바 따라 리알토까지 걷기',d:'약 30분 · 카도로 앞 지나감 · 짐 맡기고 바로 출발'},
+   {t:'12:05',k:'유적',n:'리알토 다리',d:'사진만 짧게 · 12:15엔 산마르코로 출발 (도보 10~15분)'},
+   {t:'12:30',k:'미술관',n:'산마르코 대성당 (전체 관람권)',d:'예약 완료 · 12:30~13:00 입장 (앞뒤 15분 여유) · 2인 · 대성당 + 황금 제단 팔라 도로 + 박물관 + 테라스 · 각자 이름으로 된 티켓 PDF 지참 · 어깨·무릎 가리는 옷 · 40×30×20cm 넘는 가방·캐리어 불가',key:true},
    {t:'14:15',k:'미술관',n:'두칼레 궁전 + 탄식의 다리',d:'약 2시간 · 입구 Porta del Frumento',key:true,bk:true},
    {t:'16:20',k:'유적',n:'산마르코 종탑',d:'해 질 녘(17시 전) 라군 전망'},
    {t:'17:15',k:'산책',n:'곤돌라',d:'1척 기준 요금, 30분 내외'},
@@ -320,7 +320,7 @@ var BOOK = [
   {id:'b-cen',n:'최후의 만찬',m:'1/20(수) 15:30 · 2인 실명',o:'1월분 오픈 즉시 (공식 사이트 공지 확인)',u:'https://cenacolovinciano.vivaticket.it/'},
   {id:'b-duomomi',n:'밀라노 두오모 + 테라스',m:'1/20(수) 11:00 · 성인 2인',o:'예약 완료 (GetYourGuide) · 앱에서 티켓 확인 · 당일 유효',u:'https://www.duomomilano.it/en/'},
   {id:'b-brera',n:'브레라 미술관',m:'1/20(수) 16:45',o:'1~2주 전',u:'https://pinacotecabrera.org/en/'},
-  {id:'b-sanmarco',n:'산마르코 대성당 (전체 관람권 €30)',m:'1/21(목) 12:45 · 2인 · 대성당+팔라 도로+박물관+테라스',o:'공식 사이트에서만 판매 · 실명',u:'https://tickets.basilicasanmarco.it/en/'},
+  {id:'b-sanmarco',n:'산마르코 대성당 (전체 관람권)',m:'1/21(목) 12:30 · 2인 · 대성당+팔라 도로+박물관+테라스',o:'예약 완료 · 1인 1장씩 PDF · 변경 불가',u:'https://tickets.basilicasanmarco.it/en/'},
   {id:'b-ducale',n:'두칼레 궁전 (산마르코 광장 박물관 통합권)',m:'1/21(목) 14:15 · 2인 · SINGOLO €30',o:'12/22까지 사면 €30 (이후 €35) · 휴대폰 문자 인증 필요',u:'https://palazzoducale.visitmuve.it/en/'},
   {id:'b-accve',n:'아카데미아 미술관 (베네치아)',m:'1/22(금) 09:00',o:'1~2주 전',u:'https://www.gallerieaccademia.it/en'},
   {id:'b-peggy',n:'페기 구겐하임',m:'1/22(금) 11:00',o:'1~2주 전',u:'https://www.guggenheim-venice.it/en/'},

@@ -168,7 +168,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;margi
 </head>
 <body>
 <div id="app"></div>
-<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true,"b-vatican":true,"r-roscioli":true,"b-sanmarco":true,"b-ducale":true,"b-uffizi":true,"b-pitti":true}}</script>
+<script id="state" type="application/json">{"checked":{"t-mv":true,"t-vf":true,"t-fr":true,"h-como":true,"h-mil":true,"h-ven":true,"h-fir":true,"h-rom":true,"l-mil-in":true,"l-ven-in":true,"l-fir-policy":true,"b-accfi":true,"b-duomomi":true,"b-vatican":true,"r-roscioli":true,"b-sanmarco":true,"b-ducale":true,"b-uffizi":true,"b-pitti":true,"b-borghese":true}}</script>
 <script id="app-code">
 (function(){
 var TRIP_START = new Date(2027,0,18);
@@ -297,7 +297,7 @@ var DAYS = [
    {t:'08:15',k:'유적',n:'산 피에트로 인 빈콜리',d:'미켈란젤로 〈모세〉'},
    {t:'09:15',k:'유적',n:'콜로세움 → 포로 로마노 → 팔라티노',d:'약 3시간 30분',key:true,bk:true},
    {t:'13:00',k:'식사',n:'몬티 지구 점심',d:'Supplizio 수플리'},
-   {t:'15:00',k:'미술관',n:'보르게세 미술관',d:'2시간 관람제, 30분 전 도착',key:true,bk:true},
+   {t:'15:00',k:'미술관',n:'보르게세 미술관',d:'예약 완료 · 15:00 입장 · 2인 · 최대 2시간 관람 · 14:30까지 도착 · 각자 이름으로 된 티켓 PDF(QR) + 여권 실물 지참(이름 대조) · 21×15cm 넘는 가방은 물품 보관소에, 캐리어는 보관 불가',key:true},
    {t:'17:15',k:'유적',n:'핀초 언덕 → 스페인 계단',d:'로마 지붕 위 일몰'},
    {t:'17:45',k:'식사',n:'티라미수: Pompi (Via della Croce)',d:'스페인 계단에서 도보 3분 · 클래식과 딸기·피스타치오 맛 · 테이크아웃 컵'},
    {t:'저녁',k:'식사',n:'가벼운 저녁',d:'예약 없이 · 스페인 계단 근처나 숙소 근처'}
@@ -334,7 +334,7 @@ var BOOK = [
   {id:'b-pitti',n:'피티 궁전 · 보볼리 정원',m:'1/24(일) 08:45 · 2인',o:'구매 완료 (우피치 5일 통합권에 포함) · 시간 예약 불필요 · 같은 티켓 PDF 제시',u:'https://www.uffizi.it/en/pitti-palace'},
   {id:'b-vatican',n:'바티칸 박물관',m:'1/25(월) 08:00 · 2인 €54 · 티켓 발권 완료',o:'Viale Vaticano 입구 · 예약자 줄(오른쪽) Corridoio 1 · 여권과 함께 티켓 제시',u:'https://www.museivaticani.va/'},
   {id:'b-colos',n:'콜로세움 · 포로 로마노 · 팔라티노',m:'1/26(화) 09:15',o:'30일 전 = 12/27',u:'https://ticketing.colosseo.it/en/'},
-  {id:'b-borghese',n:'보르게세 미술관',m:'1/26(화) 15:00',o:'판매 오픈 즉시',u:'https://galleriaborghese.beniculturali.it/en/'},
+  {id:'b-borghese',n:'보르게세 미술관',m:'1/26(화) 15:00 · 2인 · €36',o:'예약 완료 (Musei Italiani) · 1인 1장씩 PDF(QR) · 환불·날짜 변경 불가',u:'https://galleriaborghese.cultura.gov.it/en/'},
   {id:'b-angelo',n:'산탄젤로 성',m:'1/27(수) 11:30',o:'1~2주 전 · 국립박물관 공식 판매처(Musei Italiani 앱)에서 구매'}
  ]},
  {g:'기차',items:[
@@ -376,7 +376,7 @@ var ORDER = [
  {w:'10월 중',t:'숙소 5곳 확정',why:'무료 취소 요금으로 먼저 잡아 두기',ids:['h-como','h-mil','h-ven','h-fir','h-rom']},
  {w:'11/26',t:'바티칸 박물관',why:'예약 완료 · 1/25(월) 08:00 · 2인',ids:['b-vatican']},
  {w:'10월 하순',t:'브루넬레스키 패스 (쿠폴라)',why:'약 3개월 전부터 판매 · 1/24 12:45 슬롯',ids:['b-brunel']},
- {w:'12월',t:'보르게세 미술관',why:'판매 시점이 자주 바뀜 · 12월 초부터 1/26 날짜 확인',ids:['b-borghese']},
+ {w:'12/16',t:'보르게세 미술관',why:'예약 완료 · 1/26(화) 15:00 · 2인',ids:['b-borghese']},
  {w:'12/27',t:'콜로세움',why:'관람일 30일 전 오픈',ids:['b-colos']},
  {w:'12월 중',t:'숙소에 짐 보관 · 체크인 메시지 보내기',why:'도착 시간과 짐 맡길 시간을 숙소마다 미리 알리기',ids:['l-como-late','l-mil-in','l-mil-out','l-ven-in','l-ven-out','l-fir-late','l-fir-policy','l-fir-smn','l-rom-in','l-rom-out']},
  {w:'12월 말~1월 초',t:'식당 예약',why:'여행 2~3주 전 · 전화 또는 호텔에 부탁',ids:['r-gallo','r-milanese','r-sostanza','r-roscioli']},
